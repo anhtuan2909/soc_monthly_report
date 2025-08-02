@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard An Ninh Chiến Lược - Tháng 07/2025 - [Tên Công ty Khách hàng]</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Executive Blue & Teal (A sophisticated palette with a white/light gray base, deep navy/charcoal text, a professional teal for primary actions, and a clear risk spectrum: amber, orange, red, purple for severity levels.) -->
+    <!-- Application Structure Plan: A premium, marketing-ready strategic dashboard. The flow is: 1. Foreword from SOC Director. 2. Executive Summary (Value-driven KPIs & Business Value highlights). 3. Monthly Threat Landscape (MITRE Heatmap). 4. SOC Value Showcase (explicitly structured around People, Process, Technology). 5. Strategic Security Roadmap. This structure tells a compelling story of expertise and partnership, perfect for C-level audiences and marketing. -->
+    <!-- Visualization & Content Choices: Foreword -> Personal touch. Executive Summary -> High-impact stat cards. Threat Landscape -> Dynamic HTML/CSS/JS heatmap. SOC Value Showcase -> A 3-column layout for People/Process/Tech with trend charts and value lists. Roadmap -> A strategic table linking security to business goals. This avoids SVG/Mermaid and uses advanced, appropriate visualizations for a monthly cadence. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #f7f8fc;
+            color: #1e293b;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 250px;
+            max-height: 300px;
+        }
+        .nav-link {
+            transition: all 0.3s ease;
+            border-bottom: 3px solid transparent;
+            padding-bottom: 0.5rem;
+        }
+        .nav-link.active, .nav-link:hover {
+            color: #0f766e;
+            border-bottom-color: #0f766e;
+        }
+        .card {
+            background-color: white;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border: 1px solid #e2e8f0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.07);
+        }
+        .section-title {
+            font-weight: 800;
+            color: #0f172a;
+        }
+        .section-subtitle {
+            color: #475569;
+        }
+        .heatmap-table {
+            border-collapse: separate;
+            border-spacing: 4px;
+        }
+        .heatmap-cell {
+            width: 50px;
+            height: 50px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 0.75rem;
+            color: white;
+            font-weight: 600;
+            border-radius: 4px;
+            transition: transform 0.2s ease;
+        }
+        .heatmap-cell:hover {
+            transform: scale(1.1);
+            z-index: 10;
+            position: relative;
+        }
+        .value-icon {
+            font-size: 2rem;
+            line-height: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white shadow-sm sticky top-0 z-50 border-b border-gray-200">
+        <div class="container mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center">
+                    <span class="text-3xl font-extrabold text-teal-600">SOC</span>
+                    <span class="ml-3 text-2xl font-bold text-slate-800">Báo Cáo An Ninh Chiến Lược</span>
+                </div>
+                <nav class="hidden lg:flex items-center space-x-8">
+                    <a href="#summary" class="nav-link active font-semibold text-slate-600 text-sm">Tổng Quan Lãnh Đạo</a>
+                    <a href="#threat-landscape" class="nav-link font-semibold text-slate-600 text-sm">Toàn Cảnh Đe Dọa</a>
+                    <a href="#performance" class="nav-link font-semibold text-slate-600 text-sm">Giá Trị Dịch Vụ SOC</a>
+                    <a href="#roadmap" class="nav-link font-semibold text-slate-600 text-sm">Lộ Trình Chiến Lược</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 sm:p-6 lg:p-8">
+
+        <!-- Section 1: Executive Summary -->
+        <section id="summary" class="mb-16">
+             <div class="card p-8 mb-8 bg-slate-800 text-white">
+                <h2 class="text-2xl font-bold text-teal-400">Lời Mở Đầu từ Giám đốc SOC</h2>
+                <p class="mt-4 text-slate-300 italic">"Trong bối cảnh các mối đe dọa an ninh mạng ngày càng tinh vi, tháng 7 vừa qua là một minh chứng cho sự hợp tác hiệu quả giữa hai bên. Bằng sự cộng hưởng giữa **trí tuệ chuyên gia và sức mạnh công nghệ AI**, chúng tôi không chỉ ngăn chặn các cuộc tấn công mà còn chủ động củng cố năng lực phòng thủ cho **[Tên Công ty Khách hàng]**. Báo cáo này sẽ tổng kết những giá trị đó và đề xuất các sáng kiến chiến lược cho quý tiếp theo, nhằm đảm bảo an toàn cho các tài sản số và sự phát triển bền vững của **[Tên Công ty Khách hàng]**."</p>
+            </div>
+
+            <div class="flex justify-between items-start mb-8">
+                <div>
+                    <h1 class="text-4xl section-title">Tổng Quan Lãnh Đạo - Tháng 07/2025</h1>
+                    <p class="mt-2 text-lg section-subtitle">Đánh giá hiệu quả và giá trị dịch vụ Giám sát & Phản ứng An ninh.</p>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="card p-8">
+                    <h3 class="text-xl font-bold mb-4">Giá Trị Kinh Doanh Đã Mang Lại</h3>
+                    <ul id="monthly-achievements" class="space-y-4 text-slate-600">
+                        <!-- Achievements rendered by JS -->
+                    </ul>
+                </div>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="card p-6 text-center">
+                        <p class="text-5xl font-extrabold text-red-600">12</p>
+                        <p class="mt-1 font-semibold text-slate-500">Chiến dịch tấn công đã ngăn chặn</p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <p class="text-5xl font-extrabold text-purple-600">45%</p>
+                        <p class="mt-1 font-semibold text-slate-500">Giảm thiểu lỗ hổng nghiêm trọng</p>
+                    </div>
+                    <div class="card p-6 text-center">
+                        <p class="text-5xl font-extrabold text-teal-600">100%</p>
+                        <p class="mt-1 font-semibold text-slate-500">Tuân thủ SLA</p>
+                    </div>
+                     <div class="card p-6 text-center">
+                        <p class="text-5xl font-extrabold text-amber-500">ỔN ĐỊNH</p>
+                        <p class="mt-1 font-semibold text-slate-500">Xu hướng rủi ro</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Threat Landscape -->
+        <section id="threat-landscape" class="mb-16">
+            <h2 class="text-3xl section-title">Toàn Cảnh Mối Đe Dọa Tháng 07</h2>
+            <p class="mt-2 text-lg section-subtitle">Phân tích chuyên sâu về các xu hướng tấn công và các sự cố có tác động lớn nhất.</p>
+            
+            <div class="mt-8 card p-8">
+                <h3 class="text-xl font-bold mb-2">Bản Đồ Nhiệt Tấn Công (MITRE ATT&CK® Heatmap)</h3>
+                <p class="text-sm section-subtitle mb-6">Bản đồ trực quan hóa cường độ của các chiến thuật tấn công qua từng tuần trong tháng, giúp nhận diện các mối đe dọa dai dẳng và các đợt tấn công bất thường. Sản phẩm của quá trình phân tích xu hướng chuyên sâu.</p>
+                <div class="overflow-x-auto">
+                    <table id="mitre-heatmap" class="heatmap-table w-full">
+                        <!-- Heatmap rendered by JS -->
+                    </table>
+                </div>
+                 <div class="flex justify-end items-center mt-4 text-xs space-x-4">
+                    <span>Cường độ:</span>
+                    <div class="w-4 h-4 bg-teal-200 rounded-sm"></div><span>Thấp</span>
+                    <div class="w-4 h-4 bg-teal-400 rounded-sm"></div><span>Trung bình</span>
+                    <div class="w-4 h-4 bg-teal-600 rounded-sm"></div><span>Cao</span>
+                    <div class="w-4 h-4 bg-teal-800 rounded-sm"></div><span>Rất cao</span>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Section 3: SOC Performance & Value -->
+        <section id="performance" class="mb-16">
+            <h2 class="text-3xl section-title">Giá Trị Dịch Vụ SOC: Quy Trình - Con Người - Công Nghệ</h2>
+            <p class="mt-2 text-lg section-subtitle">Minh chứng năng lực vượt trội của dịch vụ thông qua 3 trụ cột cốt lõi.</p>
+            <div class="mt-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Column 1: Technology -->
+                <div class="card p-6 space-y-6">
+                    <div class="text-center">
+                        <div class="value-icon text-teal-500">💻</div>
+                        <h3 class="text-xl font-bold mt-2">CÔNG NGHỆ</h3>
+                        <p class="text-sm section-subtitle">Nền tảng Phân Tích & Tự Động Hóa</p>
+                    </div>
+                    <hr>
+                    <div>
+                        <h4 class="font-bold mb-2 text-slate-700">Giám sát toàn diện với SIEM/XDR</h4>
+                        <p class="text-sm text-slate-600 mb-2">Hệ thống SIEM/XDR thế hệ mới, tích hợp AI, đã xử lý <strong class="text-teal-600">257,345,981</strong> sự kiện log từ hệ thống của Quý khách để chắt lọc ra <strong class="text-teal-600">1,100</strong> cảnh báo có giá trị, đạt tỷ lệ chính xác cao.</p>
+                        <div class="chart-container !h-48">
+                            <canvas id="alertIncidentTrendChart"></canvas>
+                        </div>
+                    </div>
+                    <div>
+                        <h4 class="font-bold mb-2 text-slate-700">Quét và quản lý điểm yếu</h4>
+                        <p class="text-sm text-slate-600 mb-2">Công nghệ quét lỗ hổng tự động giúp nhận diện và theo dõi các điểm yếu, cho phép ưu tiên xử lý trước khi bị khai thác.</p>
+                        <div class="chart-container !h-48">
+                            <canvas id="vulnTrendChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <!-- Column 2: People -->
+                <div class="card p-6 space-y-6">
+                     <div class="text-center">
+                        <div class="value-icon text-teal-500">👥</div>
+                        <h3 class="text-xl font-bold mt-2">CON NGƯỜI</h3>
+                        <p class="text-sm section-subtitle">Trí Tuệ & Kinh Nghiệm Chuyên Gia</p>
+                    </div>
+                    <hr>
+                    <div>
+                        <h4 class="font-bold text-slate-700">Săn lùng mối đe dọa dựa trên giả thuyết</h4>
+                        <p class="text-sm text-slate-600 mb-2">Các chuyên gia của chúng tôi không chờ đợi cảnh báo. Dựa trên thông tin về các nhóm tấn công đang nhắm vào ngành <strong class="text-teal-600">[Lĩnh vực của khách hàng, ví dụ: Tài chính]</strong>, chúng tôi chủ động đặt ra các giả thuyết và săn lùng các dấu hiệu tiềm ẩn mà công cụ tự động có thể bỏ sót.</p>
+                        <ul id="hunting-list" class="mt-2 space-y-3 list-disc list-inside text-sm text-slate-600"></ul>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-700">Phân tích tình báo chiến lược</h4>
+                        <p class="text-sm text-slate-600 mb-2">Đội ngũ chuyên trách liên tục phân tích các nguồn tin tình báo toàn cầu để dự báo các xu hướng tấn công và áp dụng các biện pháp phòng vệ phù hợp.</p>
+                        <ul id="threat-intel-list" class="mt-2 space-y-3 list-disc list-inside text-sm text-slate-600"></ul>
+                    </div>
+                </div>
+                <!-- Column 3: Process -->
+                <div class="card p-6 space-y-6">
+                     <div class="text-center">
+                        <div class="value-icon text-teal-500">⚙️</div>
+                        <h3 class="text-xl font-bold mt-2">QUY TRÌNH</h3>
+                        <p class="text-sm section-subtitle">Vận hành & Cải tiến Chuẩn mực</p>
+                    </div>
+                    <hr>
+                     <div>
+                        <h4 class="font-bold text-slate-700">Cải tiến năng lực phát hiện (Rules)</h4>
+                        <p class="mt-2 text-sm text-slate-600">Trong tháng, đã triển khai <strong class="text-teal-600">15</strong> bộ luật mới và tinh chỉnh <strong class="text-teal-600">28</strong> bộ luật hiện có để tăng độ chính xác và giảm thiểu cảnh báo sai.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-700">Mở rộng phạm vi giám sát</h4>
+                         <p class="mt-2 text-sm text-slate-600">Hoàn thành tích hợp nguồn log từ hệ thống <strong class="text-teal-600">CRM</strong>, mở rộng phạm vi giám sát đến các dữ liệu kinh doanh nhạy cảm.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-slate-700">Vận hành theo chuẩn quốc tế</h4>
+                         <p class="mt-2 text-sm text-slate-600">Toàn bộ quy trình xử lý sự cố và báo cáo được áp dụng theo khung làm việc <strong class="text-teal-600">NIST</strong>, đảm bảo mọi hành động đều nhất quán, có thể đo lường và tối ưu hóa liên tục cho môi trường của Quý khách.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Strategic Roadmap -->
+        <section id="roadmap">
+            <h2 class="text-3xl section-title">Lộ Trình Tăng Cường An Ninh Chiến Lược (Quý 4/2025)</h2>
+            <p class="mt-2 text-lg section-subtitle">Các sáng kiến ưu tiên nhằm nâng cao năng lực phòng thủ, đồng hành cùng sự phát triển của doanh nghiệp.</p>
+            <div class="mt-8 card overflow-x-auto">
+                <table class="w-full text-sm text-left">
+                    <thead class="text-xs text-slate-700 uppercase bg-slate-50">
+                        <tr>
+                            <th scope="col" class="px-6 py-4">Ưu Tiên</th>
+                            <th scope="col" class="px-6 py-4">Sáng Kiến</th>
+                            <th scope="col" class="px-6 py-4">Giá Trị Kinh Doanh</th>
+                            <th scope="col" class="px-6 py-4">Trạng Thái</th>
+                        </tr>
+                    </thead>
+                    <tbody id="recommendation-table-body">
+                        <!-- Recommendations will be rendered here by JS -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="mt-16 py-8 bg-slate-800 text-slate-400">
+        <div class="container mx-auto text-center text-sm">
+            <p class="font-bold text-lg text-white">DỊCH VỤ GIÁM SÁT VÀ PHẢN ỨNG AN NINH (SOC)</p>
+            <p class="mt-2">&copy; 2025 [Tên Công ty của bạn] - Đối tác an ninh tin cậy</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            
+            const reportData = {
+                achievements: [
+                    "<strong>Bảo vệ hoạt động kinh doanh liên tục</strong> bằng việc ngăn chặn <strong>12</strong> chiến dịch tấn công, trong đó có <strong>2</strong> chiến dịch Phishing tinh vi nhắm vào hệ thống CRM và khối tài chính.",
+                    "<strong>Chủ động giảm thiểu 45% bề mặt tấn công</strong> bằng việc xác định và phối hợp xử lý các lỗ hổng mức Nghiêm trọng & Cao, ngăn chặn nguy cơ từ sớm.",
+                    "<strong>Nâng cao năng lực phòng thủ</strong> với <strong>15</strong> bộ luật phát hiện được tùy chỉnh riêng cho môi trường của Quý khách, giúp phát hiện các kỹ thuật tấn công mới nhất.",
+                    "<strong>Đảm bảo hiệu suất dịch vụ</strong> với <strong>100%</strong> tuân thủ cam kết chất lượng (SLA), tối ưu thời gian phát hiện và phản ứng."
+                ],
+                mitreHeatmap: {
+                    tactics: ['Reconnaissance', 'Initial Access', 'Execution', 'Defense Evasion', 'Credential Access', 'Discovery'],
+                    weeks: ['Tuần 1', 'Tuần 2', 'Tuần 3', 'Tuần 4'],
+                    data: [
+                        [1, 2, 2, 3], // Reconnaissance
+                        [2, 3, 2, 4], // Initial Access
+                        [1, 1, 2, 1], // Execution
+                        [0, 1, 2, 2], // Defense Evasion
+                        [2, 3, 3, 4], // Credential Access
+                        [1, 1, 1, 2]  // Discovery
+                    ]
+                },
+                trends: {
+                    labels: ['Tuần 1', 'Tuần 2', 'Tuần 3', 'Tuần 4'],
+                    alerts: [850, 920, 1250, 1100],
+                    incidents: [8, 10, 15, 12],
+                    vulns: {
+                        critical: [12, 10, 8, 5],
+                        high: [35, 30, 22, 19]
+                    }
+                },
+                hunting: [
+                    "<strong>Săn lùng theo nhóm APT:</strong> Thực hiện 2 chiến dịch săn lùng dấu hiệu của nhóm APT41 và FIN7, không phát hiện xâm nhập.",
+                    "<strong>Săn lùng theo hành vi:</strong> Chủ động tìm kiếm các hành vi lạm dụng Living-off-the-Land Binaries (LOLBAS), phát hiện 3 máy trạm có script đáng ngờ và đã xử lý.",
+                ],
+                threatIntel: [
+                    "<strong>Log4Shell Resurgence:</strong> Cảnh báo về sự trỗi dậy của các chiến dịch khai thác lỗ hổng Log4Shell. Đã rà soát và xác nhận toàn bộ hệ thống được bảo vệ.",
+                    "<strong>Phishing-as-a-Service:</strong> Phân tích và cập nhật bộ lọc cho các nền tảng Phishing-as-a-Service mới nổi, bảo vệ người dùng khỏi các email lừa đảo tinh vi."
+                ],
+                recommendations: [
+                    { priority: 'CAO', priorityClass: 'bg-red-100 text-red-800', initiative: 'Triển khai Giải pháp EDR', impact: 'Nâng cao khả năng phát hiện và phản ứng tức thời trên từng endpoint, bảo vệ dữ liệu và đảm bảo hoạt động liên tục.', status: 'Kế hoạch', statusClass: 'bg-gray-100 text-gray-800' },
+                    { priority: 'CAO', priorityClass: 'bg-red-100 text-red-800', initiative: 'Chương trình Đào tạo Nhận thức An ninh', impact: 'Giảm thiểu rủi ro từ yếu tố con người, xây dựng văn hóa an ninh và bảo vệ uy tín thương hiệu.', status: 'Kế hoạch', statusClass: 'bg-gray-100 text-gray-800' },
+                    { priority: 'TRUNG BÌNH', priorityClass: 'bg-amber-100 text-amber-800', initiative: 'Phân đoạn Mạng (Network Segmentation)', impact: 'Giới hạn phạm vi lây lan của các cuộc tấn công, bảo vệ các vùng mạng chứa dữ liệu kinh doanh cốt lõi.', status: 'Đang thảo luận', statusClass: 'bg-sky-100 text-sky-800' }
+                ]
+            };
+            
+            // --- RENDER DYNAMIC CONTENT ---
+
+            // Achievements
+            const achievementsList = document.getElementById('monthly-achievements');
+            reportData.achievements.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = `<span class="text-teal-500 mr-2">✔</span> ${item}`;
+                achievementsList.appendChild(li);
+            });
+
+            // MITRE Heatmap
+            const heatmapTable = document.getElementById('mitre-heatmap');
+            let heatmapHTML = '<thead><tr class="text-left">';
+            heatmapHTML += '<th class="p-2">Chiến thuật</th>';
+            reportData.mitreHeatmap.weeks.forEach(week => {
+                heatmapHTML += `<th class="p-2 text-center">${week}</th>`;
+            });
+            heatmapHTML += '</tr></thead><tbody>';
+
+            const getColor = (value) => {
+                if (value >= 4) return 'bg-teal-800';
+                if (value === 3) return 'bg-teal-600';
+                if (value === 2) return 'bg-teal-400';
+                if (value === 1) return 'bg-teal-200';
+                return 'bg-slate-100 text-slate-400';
+            };
+
+            reportData.mitreHeatmap.tactics.forEach((tactic, i) => {
+                heatmapHTML += '<tr class="font-semibold text-slate-600">';
+                heatmapHTML += `<td class="p-2 text-sm">${tactic}</td>`;
+                reportData.mitreHeatmap.data[i].forEach(value => {
+                    heatmapHTML += `<td class="p-2"><div class="heatmap-cell ${getColor(value)}">${value > 0 ? value : '-'}</div></td>`;
+                });
+                heatmapHTML += '</tr>';
+            });
+            heatmapHTML += '</tbody>';
+            heatmapTable.innerHTML = heatmapHTML;
+
+            // Hunting List
+            const huntingListEl = document.getElementById('hunting-list');
+            reportData.hunting.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = item;
+                huntingListEl.appendChild(li);
+            });
+
+            // Threat Intel List
+            const threatIntelListEl = document.getElementById('threat-intel-list');
+            reportData.threatIntel.forEach(item => {
+                const li = document.createElement('li');
+                li.innerHTML = item;
+                threatIntelListEl.appendChild(li);
+            });
+
+            // Recommendations Table
+            const recommendationTableBody = document.getElementById('recommendation-table-body');
+            reportData.recommendations.forEach(rec => {
+                const row = document.createElement('tr');
+                row.className = 'bg-white border-b hover:bg-slate-50';
+                row.innerHTML = `
+                    <td class="px-6 py-4 font-medium"><span class="px-2.5 py-1 text-xs font-bold rounded-full ${rec.priorityClass}">${rec.priority}</span></td>
+                    <td class="px-6 py-4 font-semibold">${rec.initiative}</td>
+                    <td class="px-6 py-4 text-slate-600">${rec.impact}</td>
+                    <td class="px-6 py-4"><span class="px-2.5 py-1 text-xs font-semibold rounded-full ${rec.statusClass}">${rec.status}</span></td>
+                `;
+                recommendationTableBody.appendChild(row);
+            });
+
+
+            // --- CHARTS RENDER ---
+            
+            // Alert vs Incident Trend Chart
+            const alertIncidentCtx = document.getElementById('alertIncidentTrendChart').getContext('2d');
+            new Chart(alertIncidentCtx, {
+                type: 'line',
+                data: {
+                    labels: reportData.trends.labels,
+                    datasets: [
+                        {
+                            label: 'Cảnh báo',
+                            data: reportData.trends.alerts,
+                            borderColor: '#3b82f6',
+                            yAxisID: 'y',
+                            tension: 0.3
+                        },
+                        {
+                            label: 'Sự cố',
+                            data: reportData.trends.incidents,
+                            borderColor: '#ef4444',
+                            yAxisID: 'y1',
+                            tension: 0.3
+                        }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { y: { type: 'linear', display: true, position: 'left' }, y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false } } } }
+            });
+
+            // Vulnerability Trend Chart
+            const vulnTrendCtx = document.getElementById('vulnTrendChart').getContext('2d');
+            new Chart(vulnTrendCtx, {
+                type: 'bar',
+                data: {
+                    labels: reportData.trends.labels,
+                    datasets: [
+                        {
+                            label: 'Nghiêm trọng',
+                            data: reportData.trends.vulns.critical,
+                            backgroundColor: '#a855f7',
+                        },
+                        {
+                            label: 'Cao',
+                            data: reportData.trends.vulns.high,
+                            backgroundColor: '#ef4444',
+                        }
+                    ]
+                },
+                options: { responsive: true, maintainAspectRatio: false, scales: { x: { stacked: true }, y: { stacked: true } } }
+            });
+
+            // --- NAVIGATION ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('main section');
+            window.addEventListener('scroll', () => {
+                let current = 'summary';
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    if (pageYOffset >= sectionTop - 100) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    const linkHref = link.getAttribute('href');
+                    if (linkHref && linkHref.includes(current)) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if(targetElement) {
+                       window.scrollTo({
+                           top: targetElement.offsetTop - 80,
+                           behavior: 'smooth'
+                       });
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
